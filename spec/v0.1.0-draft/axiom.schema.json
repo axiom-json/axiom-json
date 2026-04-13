@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://axiomjson.org/spec/v0.1.0-draft/axiom.schema.json",
+  "title": "axiom.json Assembled Document",
+  "description": "Schema for a fully assembled axiom.json document after deep-merging top-level sections.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "spec_version",
+    "company"
+  ],
+  "properties": {
+    "spec_version": {
+      "type": "string",
+      "const": "v0.1.0-draft"
+    },
+    "company": {
+      "$ref": "./sections/axiom.01-company.schema.json"
+    },
+    "fundraising": {
+      "$ref": "./sections/axiom.02-fundraising.schema.json"
+    },
+    "traction": {
+      "$ref": "./sections/axiom.03-traction.schema.json"
+    },
+    "market": {
+      "$ref": "./sections/axiom.04-market.schema.json"
+    },
+    "product": {
+      "$ref": "./sections/axiom.05-product.schema.json"
+    },
+    "agentic_profile": {
+      "$ref": "./sections/axiom.06-agentic-profile.schema.json"
+    },
+    "capital_efficiency": {
+      "$ref": "./sections/axiom.07-capital-efficiency.schema.json"
+    },
+    "defensibility": {
+      "$ref": "./sections/axiom.08-defensibility.schema.json"
+    },
+    "team": {
+      "$ref": "./sections/axiom.09-team.schema.json"
+    },
+    "artifacts": {
+      "$ref": "./sections/axiom.10-artifacts.schema.json"
+    }
+  },
+  "examples": [
+    {
+      "spec_version": "v0.1.0-draft",
+      "company": {
+        "name": "Acme AI",
+        "one_liner": "AI copilots for insurance claims."
+      }
+    }
+  ]
+}

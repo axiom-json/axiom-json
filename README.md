@@ -24,10 +24,11 @@ Founders are repeatedly asked for the same company context in different formats,
 
 ## How to validate
 1. Use any JSON Schema Draft 2020-12 validator.
-2. Validate each section against its schema under `spec/v0.1.0-draft/sections/`.
-3. Validate the segment manifest at `spec/v0.1.0-draft/manifest.schema.json`.
-4. Apply the `deep-merge-top-level-sections` strategy to assemble the final axiom.json payload.
-5. Placeholder helper docs live in `tools/validate/README.md`.
+2. Validate section payloads against schemas under `spec/v0.1.0-draft/sections/`.
+3. Validate the section manifest at `spec/v0.1.0-draft/manifest.schema.json` (structure + merge metadata).
+4. Assemble sections using `deep-merge-top-level-sections` into a final `axiom.json` document.
+5. Validate the assembled `axiom.json` document against `spec/v0.1.0-draft/axiom.schema.json`.
+6. Placeholder helper docs live in `tools/validate/README.md`.
 
 ## How to contribute
 See `CONTRIBUTING.md` for issues, RFC process, and contribution expectations.

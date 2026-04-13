@@ -9,4 +9,5 @@
   - `capital_efficiency`
   - `defensibility`
 - Removed attestations from this draft.
-- Removed team behavioral response fields and founder-video submission fields from this draft.
+- Removed team behavioral response fields and founder submission / competition-style video fields from this draft.
+- Clarified that optional product demo video links remain allowed in artifacts (`artifacts.product_demo_video_url`).

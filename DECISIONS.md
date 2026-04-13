@@ -15,7 +15,8 @@
 ## Source-kit exclusions applied
 - Omitted all `team.behavioral_*` content.
 - Omitted all attestations and `axiom.11-attestations.schema.json`.
-- Omitted founder video / video submission fields.
+- Omitted founder submission / competition-style video fields.
+- Kept optional product demo video support in artifacts via `artifacts.product_demo_video_url`.
 
 ## Section split rationale
 - Original source segment 6 is split into `agentic_profile`, `capital_efficiency`, and `defensibility` for clearer ownership and selective reuse.
