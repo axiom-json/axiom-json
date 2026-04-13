@@ -1,0 +1,17 @@
+{
+  "spec_version": "v0.1.0-draft",
+  "company": {
+    "name": "Northstar Ops",
+    "one_liner": "Automates customer onboarding for fintech teams.",
+    "website": "https://northstar.example"
+  },
+  "fundraising": {
+    "currently_raising": true,
+    "target_round_type": "SAFE",
+    "target_raise_usd": 2000000
+  },
+  "traction": {
+    "paying_customers": 12,
+    "mrr_usd": 65000
+  }
+}

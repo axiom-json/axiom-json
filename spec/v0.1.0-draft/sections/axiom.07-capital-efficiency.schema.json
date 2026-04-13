@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://axiomjson.org/spec/v0.1.0-draft/sections/axiom.07-capital-efficiency.schema.json",
+  "title": "axiom.json Capital Efficiency Section",
+  "description": "Share your current capital position and milestone plan.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "cash_on_hand_usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "monthly_burn_usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "runway_months": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 240
+    },
+    "revenue_per_full_time_employee_usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "burn_multiple": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000
+    },
+    "capital_needed_to_next_milestone_usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "next_milestone_definition": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 500
+    },
+    "projected_arr_12_months_usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "capital_needed_to_1m_arr_usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "cost_reduction_from_agents_pct": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    }
+  },
+  "examples": [
+    {
+      "cash_on_hand_usd": 800000,
+      "monthly_burn_usd": 70000,
+      "runway_months": 11
+    }
+  ]
+}

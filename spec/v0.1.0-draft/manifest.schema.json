@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://axiomjson.org/spec/v0.1.0-draft/manifest.schema.json",
+  "title": "axiom.json Segment Manifest",
+  "description": "Manifest for assembling an axiom.json document from section schemas using top-level deep merge.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "spec_version",
+    "merge_strategy",
+    "minimum_required_sections",
+    "sections"
+  ],
+  "properties": {
+    "spec_version": {
+      "type": "string",
+      "const": "v0.1.0-draft"
+    },
+    "merge_strategy": {
+      "type": "string",
+      "const": "deep-merge-top-level-sections"
+    },
+    "minimum_required_sections": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "order",
+          "key",
+          "filename",
+          "schema_url"
+        ],
+        "properties": {
+          "order": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "key": {
+            "type": "string"
+          },
+          "filename": {
+            "type": "string"
+          },
+          "schema_url": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "spec_version": "v0.1.0-draft",
+      "merge_strategy": "deep-merge-top-level-sections",
+      "minimum_required_sections": [
+        "company"
+      ],
+      "sections": [
+        {
+          "order": 1,
+          "key": "company",
+          "filename": "axiom.01-company.schema.json",
+          "schema_url": "https://axiomjson.org/spec/v0.1.0-draft/sections/axiom.01-company.schema.json"
+        },
+        {
+          "order": 2,
+          "key": "fundraising",
+          "filename": "axiom.02-fundraising.schema.json",
+          "schema_url": "https://axiomjson.org/spec/v0.1.0-draft/sections/axiom.02-fundraising.schema.json"
+        },
+        {
+          "order": 3,
+          "key": "traction",
+          "filename": "axiom.03-traction.schema.json",
+          "schema_url": "https://axiomjson.org/spec/v0.1.0-draft/sections/axiom.03-traction.schema.json"
+        },
+        {
+          "order": 4,
+          "key": "market",
+          "filename": "axiom.04-market.schema.json",
+          "schema_url": "https://axiomjson.org/spec/v0.1.0-draft/sections/axiom.04-market.schema.json"
+        },
+        {
+          "order": 5,
+          "key": "product",
+          "filename": "axiom.05-product.schema.json",
+          "schema_url": "https://axiomjson.org/spec/v0.1.0-draft/sections/axiom.05-product.schema.json"
+        },
+        {
+          "order": 6,
+          "key": "agentic_profile",
+          "filename": "axiom.06-agentic-profile.schema.json",
+          "schema_url": "https://axiomjson.org/spec/v0.1.0-draft/sections/axiom.06-agentic-profile.schema.json"
+        },
+        {
+          "order": 7,
+          "key": "capital_efficiency",
+          "filename": "axiom.07-capital-efficiency.schema.json",
+          "schema_url": "https://axiomjson.org/spec/v0.1.0-draft/sections/axiom.07-capital-efficiency.schema.json"
+        },
+        {
+          "order": 8,
+          "key": "defensibility",
+          "filename": "axiom.08-defensibility.schema.json",
+          "schema_url": "https://axiomjson.org/spec/v0.1.0-draft/sections/axiom.08-defensibility.schema.json"
+        },
+        {
+          "order": 9,
+          "key": "team",
+          "filename": "axiom.09-team.schema.json",
+          "schema_url": "https://axiomjson.org/spec/v0.1.0-draft/sections/axiom.09-team.schema.json"
+        },
+        {
+          "order": 10,
+          "key": "artifacts",
+          "filename": "axiom.10-artifacts.schema.json",
+          "schema_url": "https://axiomjson.org/spec/v0.1.0-draft/sections/axiom.10-artifacts.schema.json"
+        }
+      ]
+    }
+  ]
+}

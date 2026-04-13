@@ -1,0 +1,7 @@
+{
+  "spec_version": "v0.1.0-draft",
+  "company": {
+    "name": "Acme AI",
+    "one_liner": "AI copilots for insurance claims."
+  }
+}

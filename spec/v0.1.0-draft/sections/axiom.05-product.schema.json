@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://axiomjson.org/spec/v0.1.0-draft/sections/axiom.05-product.schema.json",
+  "title": "axiom.json Product Section",
+  "description": "Describe your product, deployment model, and implementation reality.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "product_status": {
+      "type": "string",
+      "enum": [
+        "Concept",
+        "MVP",
+        "Beta",
+        "GA",
+        "Multi-Product"
+      ]
+    },
+    "core_workflow": {
+      "type": "string",
+      "minLength": 30,
+      "maxLength": 1500
+    },
+    "implementation_time_days": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3650
+    },
+    "deployment_model": {
+      "type": "string",
+      "enum": [
+        "Cloud SaaS",
+        "On-prem",
+        "Hybrid",
+        "API",
+        "Services-led",
+        "Other"
+      ]
+    },
+    "integrations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 150
+      },
+      "maxItems": 100
+    },
+    "security_or_compliance": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 150
+      },
+      "maxItems": 50
+    },
+    "demo_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "demo_notes": {
+      "type": "string",
+      "maxLength": 1000
+    }
+  },
+  "examples": [
+    {
+      "product_status": "Beta",
+      "deployment_model": "Cloud SaaS",
+      "implementation_time_days": 14
+    }
+  ]
+}

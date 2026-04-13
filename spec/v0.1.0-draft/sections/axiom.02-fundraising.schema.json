@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://axiomjson.org/spec/v0.1.0-draft/sections/axiom.02-fundraising.schema.json",
+  "title": "axiom.json Fundraising Section",
+  "description": "Share fundraising context so investors can quickly understand the round.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "currently_raising": {
+      "type": "boolean"
+    },
+    "target_round_type": {
+      "type": "string",
+      "enum": [
+        "SAFE",
+        "Convertible Note",
+        "Priced Equity",
+        "Other"
+      ]
+    },
+    "target_raise_usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "minimum_check_usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "pre_money_valuation_usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "post_money_valuation_usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "lead_investor_committed": {
+      "type": "boolean"
+    },
+    "lead_investor_name": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "capital_raised_to_date_usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "notable_prior_investors": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 200
+      },
+      "maxItems": 50
+    },
+    "use_of_funds_summary": {
+      "type": "string",
+      "maxLength": 1200
+    }
+  },
+  "examples": [
+    {
+      "currently_raising": true,
+      "target_round_type": "SAFE",
+      "target_raise_usd": 1500000
+    }
+  ]
+}

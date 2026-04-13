@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://axiomjson.org/spec/v0.1.0-draft/sections/axiom.03-traction.schema.json",
+  "title": "axiom.json Traction Section",
+  "description": "Show your traction signals and growth evidence.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "paying_customers": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "design_partners": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "deployments_live": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "arr_usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "mrr_usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "revenue_last_3_months_usd": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": 0
+      }
+    },
+    "revenue_growth_qoq_pct": {
+      "type": "number",
+      "minimum": -1000,
+      "maximum": 100000
+    },
+    "gross_margin_pct": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "net_revenue_retention_pct": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000
+    },
+    "pipeline_usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "average_contract_value_usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "sales_cycle_days": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5000
+    },
+    "customer_logos": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 200
+      },
+      "maxItems": 100
+    },
+    "notable_proof_points": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 300
+      },
+      "maxItems": 20
+    }
+  },
+  "examples": [
+    {
+      "paying_customers": 8,
+      "deployments_live": 5,
+      "mrr_usd": 42000
+    }
+  ]
+}

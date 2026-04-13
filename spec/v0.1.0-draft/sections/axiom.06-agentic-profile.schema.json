@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://axiomjson.org/spec/v0.1.0-draft/sections/axiom.06-agentic-profile.schema.json",
+  "title": "axiom.json Agentic Profile Section",
+  "description": "Describe where agents are core to your product and outcomes.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "agentic_thesis": {
+      "type": "string",
+      "minLength": 50,
+      "maxLength": 1500
+    },
+    "agent_contribution_score_estimate_pct": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "workflows_automated_pct": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "revenue_agent_influenced_pct": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "headcount_replaced_estimate": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100000
+    },
+    "agent_owned_workflows": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "workflow_name",
+          "description",
+          "automation_level",
+          "human_touchpoints_remaining"
+        ],
+        "properties": {
+          "workflow_name": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 150
+          },
+          "description": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 500
+          },
+          "automation_level": {
+            "type": "string",
+            "enum": [
+              "Assisted",
+              "Augmented",
+              "Hybrid",
+              "Agent-Led",
+              "Agent-Native"
+            ]
+          },
+          "human_touchpoints_remaining": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "maxItems": 20
+          },
+          "evidence": {
+            "type": "string",
+            "maxLength": 500
+          }
+        }
+      }
+    },
+    "human_in_the_loop_points": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 300
+      },
+      "maxItems": 30
+    },
+    "agent_stack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "foundation_models",
+        "orchestration",
+        "memory",
+        "eval_or_monitoring"
+      ],
+      "properties": {
+        "foundation_models": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "maxItems": 20
+        },
+        "orchestration": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "maxItems": 20
+        },
+        "memory": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "maxItems": 20
+        },
+        "eval_or_monitoring": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "maxItems": 20
+        },
+        "proprietary_components": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "maxItems": 20
+        }
+      }
+    },
+    "why_agentic_not_feature": {
+      "type": "string",
+      "minLength": 30,
+      "maxLength": 1000
+    },
+    "failure_modes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 300
+      },
+      "maxItems": 20
+    },
+    "what_breaks_at_10x": {
+      "type": "string",
+      "maxLength": 1000
+    }
+  },
+  "examples": [
+    {
+      "agentic_thesis": "We automate first-response claims triage with auditable agents.",
+      "workflows_automated_pct": 62,
+      "why_agentic_not_feature": "The value is in autonomous, supervised workflows, not a chatbot layer."
+    }
+  ]
+}

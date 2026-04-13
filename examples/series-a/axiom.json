@@ -1,0 +1,24 @@
+{
+  "spec_version": "v0.1.0-draft",
+  "company": {
+    "name": "Vector Health",
+    "one_liner": "Clinical automation for provider groups."
+  },
+  "traction": {
+    "paying_customers": 85,
+    "arr_usd": 4200000
+  },
+  "market": {
+    "market_category": "Clinical operations software",
+    "top_competitors": [
+      {
+        "name": "Legacy EMR Suite",
+        "type": "Incumbent",
+        "why_they_matter": "Large installed base."
+      }
+    ]
+  },
+  "capital_efficiency": {
+    "runway_months": 18
+  }
+}

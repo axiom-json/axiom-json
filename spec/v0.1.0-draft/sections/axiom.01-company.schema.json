@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://axiomjson.org/spec/v0.1.0-draft/sections/axiom.01-company.schema.json",
+  "title": "axiom.json Company Section",
+  "description": "Tell investors the basics of your company in plain language.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "one_liner"
+  ],
+  "properties": {
+    "legal_name": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 200,
+      "description": "Your legal entity name, if you have one."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 120,
+      "description": "Your company name."
+    },
+    "hq_city": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "description": "City where your team is based."
+    },
+    "hq_state": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "description": "State, province, or region where your team is based."
+    },
+    "country": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 100,
+      "description": "Country where your company operates."
+    },
+    "website": {
+      "type": "string",
+      "format": "uri",
+      "description": "Your main website URL."
+    },
+    "sector": {
+      "type": "string",
+      "enum": [
+        "Agentic Infrastructure",
+        "Vertical AI",
+        "AI-Native SaaS",
+        "Capital-Light AI Services",
+        "AI Developer Tools",
+        "Healthcare",
+        "Legal",
+        "Construction",
+        "Manufacturing",
+        "Logistics",
+        "Insurance",
+        "Education",
+        "Climate/Energy",
+        "Financial Services",
+        "Other"
+      ],
+      "description": "The closest sector for your company."
+    },
+    "sector_other": {
+      "type": "string",
+      "maxLength": 120,
+      "description": "If you chose Other, describe the sector."
+    },
+    "stage": {
+      "type": "string",
+      "enum": [
+        "Idea",
+        "Pre-Seed",
+        "Seed",
+        "Seed+",
+        "Series A",
+        "Other"
+      ],
+      "description": "Your current company stage."
+    },
+    "one_liner": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 300,
+      "description": "One sentence on what your company does."
+    },
+    "description": {
+      "type": "string",
+      "minLength": 30,
+      "maxLength": 2000,
+      "description": "A fuller description of your company."
+    },
+    "problem_statement": {
+      "type": "string",
+      "minLength": 30,
+      "maxLength": 1500,
+      "description": "What customer problem are you solving?"
+    },
+    "solution_summary": {
+      "type": "string",
+      "minLength": 30,
+      "maxLength": 1500,
+      "description": "How your product solves that problem."
+    },
+    "founded_on": {
+      "type": "string",
+      "format": "date",
+      "description": "Date your company was founded."
+    },
+    "employees_full_time": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000,
+      "description": "Number of full-time employees."
+    },
+    "employees_part_time": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000,
+      "description": "Number of part-time employees."
+    },
+    "contractors": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000,
+      "description": "Number of contractors."
+    }
+  },
+  "examples": [
+    {
+      "name": "Acme AI",
+      "one_liner": "AI copilots for insurance claims.",
+      "website": "https://acme.example"
+    }
+  ]
+}

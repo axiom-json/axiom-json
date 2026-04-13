@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://axiomjson.org/spec/v0.1.0-draft/sections/axiom.04-market.schema.json",
+  "title": "axiom.json Market Section",
+  "description": "Explain who you serve and how you see the competitive market.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "target_customer": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 500
+    },
+    "market_category": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 200
+    },
+    "tam_usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "sam_usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "som_usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "market_size_methodology": {
+      "type": "string",
+      "maxLength": 1500
+    },
+    "top_competitors": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "type",
+          "why_they_matter"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 200
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "Incumbent",
+              "Startup",
+              "In-house",
+              "Foundation Model Vendor",
+              "Other"
+            ]
+          },
+          "why_they_matter": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 500
+          }
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "target_customer": "Mid-market insurance carriers",
+      "market_category": "Claims automation",
+      "top_competitors": [
+        {
+          "name": "LegacyCo",
+          "type": "Incumbent",
+          "why_they_matter": "Installed base"
+        }
+      ]
+    }
+  ]
+}

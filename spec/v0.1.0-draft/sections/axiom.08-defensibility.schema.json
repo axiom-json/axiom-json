@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://axiomjson.org/spec/v0.1.0-draft/sections/axiom.08-defensibility.schema.json",
+  "title": "axiom.json Defensibility Section",
+  "description": "Explain what makes your company hard to replace.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "proprietary_data": {
+      "type": "boolean"
+    },
+    "proprietary_data_description": {
+      "type": "string",
+      "maxLength": 1000
+    },
+    "workflow_lock_in": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 1000
+    },
+    "domain_expertise_advantage": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 1000
+    },
+    "regulatory_or_distribution_advantage": {
+      "type": "string",
+      "maxLength": 1000
+    },
+    "why_not_a_wrapper": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 1000
+    },
+    "switching_costs": {
+      "type": "string",
+      "maxLength": 1000
+    }
+  },
+  "examples": [
+    {
+      "proprietary_data": true,
+      "workflow_lock_in": "Embedded deeply in claims operations.",
+      "why_not_a_wrapper": "Workflow data and integrations compound over time."
+    }
+  ]
+}

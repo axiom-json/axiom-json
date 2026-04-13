@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://axiomjson.org/spec/v0.1.0-draft/sections/axiom.09-team.schema.json",
+  "title": "axiom.json Team Section",
+  "description": "Share who is building the company and your execution track record.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "team_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "full_time_founders": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "total_team_size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        },
+        "why_this_team_wins": {
+          "type": "string",
+          "minLength": 30,
+          "maxLength": 1000
+        }
+      }
+    },
+    "founders": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 120
+          },
+          "role": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 120
+          },
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "linkedin_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "location": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 150
+          },
+          "full_time": {
+            "type": "boolean"
+          },
+          "bio_short": {
+            "type": "string",
+            "minLength": 40,
+            "maxLength": 700
+          },
+          "domain_experience_years": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 60
+          },
+          "technical_experience_years": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 60
+          },
+          "prior_startups_count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 50
+          },
+          "prior_exits_count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20
+          },
+          "signature_achievements": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 5,
+            "items": {
+              "type": "string",
+              "maxLength": 250
+            }
+          },
+          "why_you": {
+            "type": "string",
+            "minLength": 30,
+            "maxLength": 800
+          },
+          "commitment_notes": {
+            "type": "string",
+            "maxLength": 400
+          }
+        }
+      }
+    },
+    "execution_signals": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "time_to_first_product_days": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5000
+        },
+        "time_to_first_customer_days": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5000
+        },
+        "time_to_first_revenue_days": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5000
+        },
+        "major_product_releases_last_90_days": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "customer_calls_last_30_days": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "experiments_run_last_30_days": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "best_example_of_speed": {
+          "type": "string",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "hardest_obstacle_overcome": {
+          "type": "string",
+          "maxLength": 800
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "team_summary": {
+        "full_time_founders": 2,
+        "total_team_size": 8,
+        "why_this_team_wins": "We spent a decade in claims operations and AI product delivery."
+      }
+    }
+  ]
+}

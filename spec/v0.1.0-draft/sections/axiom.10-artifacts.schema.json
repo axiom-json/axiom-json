@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://axiomjson.org/spec/v0.1.0-draft/sections/axiom.10-artifacts.schema.json",
+  "title": "axiom.json Artifacts Section",
+  "description": "Add links that help investors review your company faster.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "pitch_deck_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Optional but helpful. A deck is accepted, but structured answers improve evaluation quality."
+    },
+    "product_demo_video_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "data_room_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "resume_urls": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10,
+      "items": {
+        "type": "string",
+        "format": "uri"
+      },
+      "description": "Optional links to founder resumes or LinkedIn profiles."
+    }
+  },
+  "examples": [
+    {
+      "pitch_deck_url": "https://example.com/deck.pdf",
+      "data_room_url": "https://example.com/data-room"
+    }
+  ]
+}
