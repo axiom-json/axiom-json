@@ -304,6 +304,128 @@ Practical mapping targets:
 
 Even a few examples make the project much more real.
 
+### 12. Add reusable code for human and agent submission
+This should become a first-class part of the project, not an afterthought.
+
+Recommended reusable components:
+
+#### Submission SDKs
+Create a small reference SDK in at least JavaScript/TypeScript, and possibly Python after that.
+
+Core capabilities:
+- load a template/profile
+- validate partial and complete payloads
+- assemble sectioned documents into a final `axiom.json`
+- attach provenance / confidence / human-reviewed markers
+- export share packages for investors
+- render human-readable summaries
+
+This SDK should be designed so both:
+- human-facing apps
+- agent-driven workflows
+
+can use the exact same core logic.
+
+#### Reference submission API shape
+Define a simple reference API contract, even if only as docs/examples at first.
+
+Suggested operations:
+- `createSubmission()`
+- `updateSubmissionSection()`
+- `validateSubmission()`
+- `finalizeSubmission()`
+- `renderSubmissionSummary()`
+- `prepareInvestorSharePackage()`
+- `recordInvestorFeedback()`
+
+That gives builders a concrete mental model for integrating axiom.json into portals, forms, CRMs, and agentic systems.
+
+#### Reusable UI/form components
+If this project is serious about human submission, publish reference components for common field groups:
+- company basics
+- fundraising section
+- traction metrics
+- team/founder details
+- artifacts/data room
+- consent/sharing settings
+
+This could start as simple JSON-driven form definitions, then later evolve into React components or another reference UI kit.
+
+#### Agent-safe write patterns
+If agents are going to help prepare submissions, define the write model clearly:
+- draft mode
+- suggested values mode
+- verified-by-founder mode
+- locked/finalized mode
+
+That prevents confusion about whether a field is:
+- human-confirmed
+- inferred from source material
+- suggested by an agent
+- copied from existing structured systems
+
+---
+
+## Prompt infrastructure for AI-forward startups and VCs
+
+This is also worth treating as product infrastructure, not just documentation.
+
+The project should ship a reusable prompt pack that helps both sides work with axiom.json.
+
+### Startup-side prompt pack
+Use cases:
+- create first draft from website, memo, deck, and data room
+- convert an existing pitch deck into structured axiom.json sections
+- identify missing fields and propose follow-up questions
+- rewrite weak founder answers into cleaner structured responses without changing factual meaning
+- prepare a fund-specific export/profile without destroying the canonical base file
+
+Recommended prompt assets:
+- system prompt for “axiom.json founder drafting assistant”
+- extraction prompts by section
+- missing-information interview prompts
+- validation/consistency prompts
+- founder review and signoff prompts
+
+### VC-side prompt pack
+Use cases:
+- generate screening summaries from axiom.json
+- compare multiple submissions on a common rubric
+- generate follow-up questions based on gaps or inconsistencies
+- propose structured feedback for pass / hold / pursue outcomes
+- prepare syndication forwarding notes for another fund
+
+Recommended prompt assets:
+- system prompt for “axiom.json investor intake analyst”
+- memo-generation prompts
+- compare-and-rank prompts
+- follow-up question prompts
+- feedback-return prompts
+- co-investor forwarding prompts
+
+### Prompt design principles
+The prompt pack should be opinionated about a few things:
+- preserve canonical schema fidelity
+- separate extraction from evaluation
+- separate founder-owned facts from investor opinions
+- require explicit marking of inferred vs verified values
+- discourage hallucinated metrics, claims, and credentials
+- produce machine-readable structured outputs wherever possible
+
+### What to publish
+At minimum, publish:
+- reusable prompt templates in `/prompts/`
+- sample inputs and outputs
+- guidance on when to use each prompt
+- recommended model-agnostic patterns
+- notes on what requires human review
+
+A very practical structure would be:
+- `prompts/startups/`
+- `prompts/investors/`
+- `prompts/shared/`
+- `prompts/examples/`
+
 ---
 
 ## Governance recommendation
@@ -531,13 +653,15 @@ Where possible, prefer extensible vocabularies or profile-specific vocabularies 
 In order:
 
 1. Ship the validator/assembler and make examples pass in CI
-2. Define founder-owned vs investor-owned data boundaries explicitly
-3. Add feedback and syndication/share extensions
-4. Create 3–4 high-quality templates and a one-page renderer
-5. Run a closed eLab + Grand pilot with real startups
-6. Use pilot data to refine the draft and publish `v0.2`
-7. Stand up a design partner council and recruit additional partners
-8. Only after that, push harder on broader industry standard positioning
+2. Add a small reference SDK/API model for submission, rendering, sharing, and feedback
+3. Publish reusable startup-side and VC-side prompt packs
+4. Define founder-owned vs investor-owned data boundaries explicitly
+5. Add feedback and syndication/share extensions
+6. Create 3–4 high-quality templates and a one-page renderer
+7. Run a closed eLab + Grand pilot with real startups
+8. Use pilot data to refine the draft and publish `v0.2`
+9. Stand up a design partner council and recruit additional partners
+10. Only after that, push harder on broader industry standard positioning
 
 ---
 
