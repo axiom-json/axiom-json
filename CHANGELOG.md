@@ -1,6 +1,12 @@
 
 # Changelog
 
+## Unreleased
+- Added optional `diligence` section (`axiom.11-diligence.schema.json`) for structured portfolio-company diligence data.
+- Added optional `diligence_sharing` section (`axiom.12-diligence-sharing.schema.json`) for sharing/redaction/permissions and fund-facing summary metadata.
+- Updated assembled schema and manifest example to include 12 sections.
+- Updated docs and examples to show optional diligence usage.
+
 ## v0.1.0-draft
 - Initial axiom.json scaffold.
 - Preserved segment-manifest and deep-merge-top-level-sections pattern.

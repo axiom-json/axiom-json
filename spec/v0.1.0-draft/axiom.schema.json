@@ -43,6 +43,12 @@
     },
     "artifacts": {
       "$ref": "./sections/axiom.10-artifacts.schema.json"
+    },
+    "diligence": {
+      "$ref": "./sections/axiom.11-diligence.schema.json"
+    },
+    "diligence_sharing": {
+      "$ref": "./sections/axiom.12-diligence-sharing.schema.json"
     }
   },
   "examples": [
@@ -51,6 +57,9 @@
       "company": {
         "name": "Acme AI",
         "one_liner": "AI copilots for insurance claims."
+      },
+      "diligence": {
+        "diligence_status": "In Progress"
       }
     }
   ]

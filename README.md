@@ -33,6 +33,11 @@ Founders are repeatedly asked for the same company context in different formats,
 ## How to contribute
 See `CONTRIBUTING.md` for issues, RFC process, and contribution expectations.
 
+## Current top-level sections
+`company`, `fundraising`, `traction`, `market`, `product`, `agentic_profile`, `capital_efficiency`, `defensibility`, `team`, `artifacts`, `diligence`, and `diligence_sharing`.
+
+The diligence sections are optional and intended for investor-side diligence capture and controlled sharing with other funds.
+
 ## Current draft status
 - Version: `v0.1.0-draft`
 - Stability: draft only (not stable)

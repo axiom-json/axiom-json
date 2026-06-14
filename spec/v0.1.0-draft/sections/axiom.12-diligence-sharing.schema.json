@@ -1,0 +1,310 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://axiomjson.org/spec/v0.1.0-draft/sections/axiom.12-diligence-sharing.schema.json",
+  "title": "axiom.json Diligence Sharing Section",
+  "description": "Optional controls and summaries for sharing diligence with other funds.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "share_with_other_funds": {
+      "type": "boolean"
+    },
+    "sharing_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "default_access_level": {
+          "type": "string",
+          "enum": [
+            "No Share",
+            "Redacted",
+            "Full"
+          ]
+        },
+        "embargo_until": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "requires_company_consent": {
+          "type": "boolean"
+        },
+        "nda_required": {
+          "type": "boolean"
+        },
+        "redistribution_allowed": {
+          "type": "boolean"
+        },
+        "sharing_notes": {
+          "type": "string",
+          "maxLength": 1200
+        }
+      }
+    },
+    "permitted_funds": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "fund_name"
+        ],
+        "properties": {
+          "fund_name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 200
+          },
+          "contact_name": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "contact_email": {
+            "type": "string",
+            "format": "email"
+          },
+          "access_level": {
+            "type": "string",
+            "enum": [
+              "Redacted",
+              "Full"
+            ]
+          },
+          "access_expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 800
+          }
+        }
+      }
+    },
+    "redaction_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "redacted_domains": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "enum": [
+              "market_analysis",
+              "customer_reference_calls",
+              "competitor_analysis",
+              "product_technical_diligence",
+              "financial_unit_economics",
+              "gtm_sales_pipeline",
+              "team_founder_assessment",
+              "legal_ip_security_privacy",
+              "investment_terms",
+              "source_provenance"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "redaction_reason": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "pii_removed": {
+          "type": "boolean"
+        },
+        "legal_reviewed": {
+          "type": "boolean"
+        },
+        "legal_reviewed_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "fund_facing_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "investment_recommendation": {
+          "type": "string",
+          "enum": [
+            "Pass",
+            "Watch",
+            "Proceed"
+          ]
+        },
+        "conviction_score_1_to_10": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "summary_bullets": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10,
+          "items": {
+            "type": "string",
+            "maxLength": 400
+          }
+        },
+        "key_risks": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "type": "string",
+            "maxLength": 400
+          }
+        },
+        "diligence_highlights": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "type": "string",
+            "maxLength": 400
+          }
+        },
+        "next_steps": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "prepared_by": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "prepared_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "shared_artifacts": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "artifact_name"
+        ],
+        "properties": {
+          "artifact_name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 200
+          },
+          "artifact_type": {
+            "type": "string",
+            "enum": [
+              "Memo",
+              "Model",
+              "Call Notes",
+              "Security Review",
+              "Legal Summary",
+              "Product Review",
+              "Other"
+            ]
+          },
+          "artifact_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "access_level": {
+            "type": "string",
+            "enum": [
+              "Redacted",
+              "Full"
+            ]
+          },
+          "checksum_sha256": {
+            "type": "string",
+            "pattern": "^[A-Fa-f0-9]{64}$"
+          }
+        }
+      }
+    },
+    "audit_trail": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "event_type",
+          "event_at"
+        ],
+        "properties": {
+          "event_type": {
+            "type": "string",
+            "enum": [
+              "Created",
+              "Reviewed",
+              "Shared",
+              "Revoked",
+              "Updated"
+            ]
+          },
+          "event_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "actor": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "fund_name": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 800
+          }
+        }
+      }
+    },
+    "sharing_confidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ready_for_external_share": {
+          "type": "boolean"
+        },
+        "rationale": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "last_reviewed_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "source_reference_ids": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120
+      },
+      "uniqueItems": true
+    }
+  },
+  "examples": [
+    {
+      "share_with_other_funds": true,
+      "sharing_policy": {
+        "default_access_level": "Redacted",
+        "requires_company_consent": true,
+        "nda_required": true
+      },
+      "fund_facing_summary": {
+        "investment_recommendation": "Proceed",
+        "conviction_score_1_to_10": 7,
+        "summary_bullets": [
+          "Strong product pull in regulated mid-market customers"
+        ]
+      }
+    }
+  ]
+}

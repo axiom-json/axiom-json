@@ -13,5 +13,8 @@
   "traction": {
     "paying_customers": 12,
     "mrr_usd": 65000
+  },
+  "diligence": {
+    "diligence_status": "Not Started"
   }
 }

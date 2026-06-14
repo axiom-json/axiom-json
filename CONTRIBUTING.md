@@ -8,7 +8,7 @@ Open an issue for bugs, unclear schema descriptions, or compatibility concerns.
 For meaningful spec/process changes, open an RFC in `rfcs/` using `0000-template.md`.
 
 ## Validator
-Validation tooling is currently a placeholder (`tools/validate/README.md`). Proposals should be discussed via issue or RFC before implementation.
+Run `python3 tools/validate/lint_schema.py` before opening a PR. See `tools/validate/README.md` for details and full JSON Schema validation guidance.
 
 ## Code of Conduct
 All participation follows `CODE_OF_CONDUCT.md`.

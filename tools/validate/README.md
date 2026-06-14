@@ -1,12 +1,25 @@
+# Validation
 
-# Validation (placeholder)
+Validation helpers for `v0.1.0-draft`.
 
-This directory documents validation conventions for axiom.json.
+## Quick gate used in this repo
 
-No validator implementation is included in `v0.1.0-draft`.
+Run:
 
-Recommended approach:
-1. Validate section payloads against section schemas.
-2. Validate the manifest schema.
-3. Assemble with `deep-merge-top-level-sections`.
-4. Optionally validate the assembled payload against organization-specific rules.
+```bash
+python3 tools/validate/lint_schema.py
+```
+
+This check is intentionally lightweight and dependency-free. It verifies:
+- all JSON files under `spec/` and `examples/` parse
+- top-level schema refs point to existing section schema files
+- section keys in `axiom.schema.json` and `manifest.schema.json` stay aligned
+- manifest section counts/order metadata are internally consistent
+- example documents only use known top-level section keys
+
+## Full external validation (recommended)
+
+Use any JSON Schema Draft 2020-12 validator to validate:
+1. each section payload against `spec/v0.1.0-draft/sections/*.schema.json`
+2. assembled docs against `spec/v0.1.0-draft/axiom.schema.json`
+3. manifest payloads against `spec/v0.1.0-draft/manifest.schema.json`
