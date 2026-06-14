@@ -21,6 +21,10 @@
 ## Section split rationale
 - Original source segment 6 is split into `agentic_profile`, `capital_efficiency`, and `defensibility` for clearer ownership and selective reuse.
 
+## Diligence extension
+- Added optional `diligence` and `diligence_sharing` top-level sections for investor-side diligence storage and controlled inter-fund sharing.
+- Backward compatibility policy for this change: additive only, no new required top-level fields.
+
 ## Placeholder IDs and domain note
 - Current `$id` values use placeholder URLs under `https://axiomjson.org/spec/v0.1.0-draft/sections/...`.
 - Domain registration and hosting configuration must be completed before release.

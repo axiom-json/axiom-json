@@ -20,5 +20,34 @@
   },
   "capital_efficiency": {
     "runway_months": 18
+  },
+  "diligence": {
+    "diligence_status": "In Progress",
+    "market_analysis": {
+      "key_risks": [
+        "Long procurement cycles in enterprise health systems"
+      ]
+    },
+    "customer_reference_calls": {
+      "total_calls_completed": 4
+    },
+    "confidence_assessment": {
+      "overall_confidence": "Medium"
+    }
+  },
+  "diligence_sharing": {
+    "share_with_other_funds": true,
+    "sharing_policy": {
+      "default_access_level": "Redacted",
+      "requires_company_consent": true,
+      "nda_required": true
+    },
+    "fund_facing_summary": {
+      "investment_recommendation": "Proceed",
+      "conviction_score_1_to_10": 7,
+      "summary_bullets": [
+        "Strong early customer retention and clear workflow ROI"
+      ]
+    }
   }
 }

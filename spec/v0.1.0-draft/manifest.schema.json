@@ -29,8 +29,8 @@
     },
     "sections": {
       "type": "array",
-      "minItems": 10,
-      "maxItems": 10,
+      "minItems": 12,
+      "maxItems": 12,
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -44,7 +44,7 @@
           "order": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 10
+            "maximum": 12
           },
           "key": {
             "type": "string"
@@ -127,6 +127,18 @@
           "key": "artifacts",
           "filename": "axiom.10-artifacts.schema.json",
           "schema_url": "https://axiomjson.org/spec/v0.1.0-draft/sections/axiom.10-artifacts.schema.json"
+        },
+        {
+          "order": 11,
+          "key": "diligence",
+          "filename": "axiom.11-diligence.schema.json",
+          "schema_url": "https://axiomjson.org/spec/v0.1.0-draft/sections/axiom.11-diligence.schema.json"
+        },
+        {
+          "order": 12,
+          "key": "diligence_sharing",
+          "filename": "axiom.12-diligence-sharing.schema.json",
+          "schema_url": "https://axiomjson.org/spec/v0.1.0-draft/sections/axiom.12-diligence-sharing.schema.json"
         }
       ]
     }

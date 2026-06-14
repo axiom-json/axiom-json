@@ -1,0 +1,632 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://axiomjson.org/spec/v0.1.0-draft/sections/axiom.11-diligence.schema.json",
+  "title": "axiom.json Diligence Section",
+  "description": "Optional investor diligence notes captured per company.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "diligence_owner": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 120
+    },
+    "diligence_status": {
+      "type": "string",
+      "enum": [
+        "Not Started",
+        "In Progress",
+        "Complete",
+        "Paused"
+      ]
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "completed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "last_updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "investment_thesis_fit_summary": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 2000
+    },
+    "market_analysis": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "category_definition": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "market_size_notes": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "growth_rate_assumptions": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "adoption_drivers": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "maxLength": 300
+          }
+        },
+        "key_risks": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "maxLength": 300
+          }
+        },
+        "upside_case": {
+          "type": "string",
+          "maxLength": 1500
+        }
+      }
+    },
+    "customer_reference_calls": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "total_calls_completed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 200
+        },
+        "call_summaries": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 50,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "reference_type": {
+                "type": "string",
+                "enum": [
+                  "Current Customer",
+                  "Former Customer",
+                  "Design Partner",
+                  "Prospect",
+                  "Channel Partner",
+                  "Industry Expert",
+                  "Other"
+                ]
+              },
+              "contact_role": {
+                "type": "string",
+                "maxLength": 150
+              },
+              "organization": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "call_date": {
+                "type": "string",
+                "format": "date"
+              },
+              "summary": {
+                "type": "string",
+                "maxLength": 1500
+              },
+              "sentiment_score_1_to_5": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "willing_to_refer": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    },
+    "competitor_analysis": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "positioning_summary": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "competitor_matrix": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 25,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "competitor_name"
+            ],
+            "properties": {
+              "competitor_name": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 200
+              },
+              "competitor_type": {
+                "type": "string",
+                "enum": [
+                  "Incumbent",
+                  "Startup",
+                  "In-house",
+                  "Open Source",
+                  "Foundation Model Vendor",
+                  "Other"
+                ]
+              },
+              "strengths": {
+                "type": "array",
+                "maxItems": 10,
+                "items": {
+                  "type": "string",
+                  "maxLength": 250
+                }
+              },
+              "weaknesses": {
+                "type": "array",
+                "maxItems": 10,
+                "items": {
+                  "type": "string",
+                  "maxLength": 250
+                }
+              },
+              "switching_barriers": {
+                "type": "string",
+                "maxLength": 1000
+              },
+              "win_loss_signal": {
+                "type": "string",
+                "maxLength": 800
+              }
+            }
+          }
+        },
+        "moat_assessment": {
+          "type": "string",
+          "maxLength": 1500
+        }
+      }
+    },
+    "product_technical_diligence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "architecture_summary": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "scalability_notes": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "reliability_metrics_summary": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "security_posture_summary": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "technical_debt_risks": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "maxLength": 300
+          }
+        },
+        "build_vs_buy_dependencies": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "maxLength": 300
+          }
+        }
+      }
+    },
+    "financial_unit_economics": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "revenue_quality_summary": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "gross_margin_pct": {
+          "type": "number",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "ltv_to_cac_ratio": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 200
+        },
+        "payback_period_months": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 240
+        },
+        "burn_multiple": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "cohort_notes": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "forecast_confidence": {
+          "type": "string",
+          "enum": [
+            "Low",
+            "Medium",
+            "High"
+          ]
+        }
+      }
+    },
+    "gtm_sales_pipeline": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "icp_definition": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "sales_motion": {
+          "type": "string",
+          "enum": [
+            "Founder-led",
+            "Inside Sales",
+            "Field Sales",
+            "PLG",
+            "Channel",
+            "Hybrid",
+            "Other"
+          ]
+        },
+        "pipeline_coverage_months": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 60
+        },
+        "win_rate_pct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "sales_cycle_days": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2000
+        },
+        "pipeline_quality_summary": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "channel_mix_notes": {
+          "type": "string",
+          "maxLength": 1200
+        }
+      }
+    },
+    "team_founder_assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "founder_market_fit_summary": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "leadership_strengths": {
+          "type": "array",
+          "maxItems": 15,
+          "items": {
+            "type": "string",
+            "maxLength": 250
+          }
+        },
+        "key_person_risk": {
+          "type": "string",
+          "maxLength": 800
+        },
+        "reference_feedback_summary": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "hiring_plan_confidence": {
+          "type": "string",
+          "enum": [
+            "Low",
+            "Medium",
+            "High"
+          ]
+        }
+      }
+    },
+    "legal_ip_security_privacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "legal_structure_notes": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "ip_ownership_summary": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "material_contract_risks": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "maxLength": 400
+          }
+        },
+        "litigation_or_regulatory_flags": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "maxLength": 400
+          }
+        },
+        "data_privacy_program_summary": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "security_control_notes": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "compliance_status": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "maxLength": 250
+          }
+        }
+      }
+    },
+    "investment_terms": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "round_instrument": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "target_raise_usd": {
+          "type": "number",
+          "minimum": 0
+        },
+        "valuation_expectations_summary": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "pro_rata_rights_requested": {
+          "type": "boolean"
+        },
+        "board_governance_notes": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "key_terms_or_side_letters": {
+          "type": "string",
+          "maxLength": 1200
+        }
+      }
+    },
+    "source_provenance": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source_type",
+          "source_name"
+        ],
+        "properties": {
+          "source_type": {
+            "type": "string",
+            "enum": [
+              "Founder Interview",
+              "Customer Call",
+              "Reference Call",
+              "Data Room Document",
+              "Financial Model",
+              "Product Demo",
+              "External Research",
+              "Legal Counsel",
+              "Security Review",
+              "Other"
+            ]
+          },
+          "source_name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 200
+          },
+          "source_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "collected_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "collected_by": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "excerpt": {
+            "type": "string",
+            "maxLength": 1200
+          },
+          "reliability": {
+            "type": "string",
+            "enum": [
+              "Low",
+              "Medium",
+              "High"
+            ]
+          }
+        }
+      }
+    },
+    "confidence_assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "overall_confidence": {
+          "type": "string",
+          "enum": [
+            "Low",
+            "Medium",
+            "High"
+          ]
+        },
+        "confidence_rationale": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "domain_confidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "market_analysis": {
+              "type": "string",
+              "enum": [
+                "Low",
+                "Medium",
+                "High"
+              ]
+            },
+            "customer_reference_calls": {
+              "type": "string",
+              "enum": [
+                "Low",
+                "Medium",
+                "High"
+              ]
+            },
+            "competitor_analysis": {
+              "type": "string",
+              "enum": [
+                "Low",
+                "Medium",
+                "High"
+              ]
+            },
+            "product_technical_diligence": {
+              "type": "string",
+              "enum": [
+                "Low",
+                "Medium",
+                "High"
+              ]
+            },
+            "financial_unit_economics": {
+              "type": "string",
+              "enum": [
+                "Low",
+                "Medium",
+                "High"
+              ]
+            },
+            "gtm_sales_pipeline": {
+              "type": "string",
+              "enum": [
+                "Low",
+                "Medium",
+                "High"
+              ]
+            },
+            "team_founder_assessment": {
+              "type": "string",
+              "enum": [
+                "Low",
+                "Medium",
+                "High"
+              ]
+            },
+            "legal_ip_security_privacy": {
+              "type": "string",
+              "enum": [
+                "Low",
+                "Medium",
+                "High"
+              ]
+            },
+            "investment_terms": {
+              "type": "string",
+              "enum": [
+                "Low",
+                "Medium",
+                "High"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "diligence_domains_completed": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "string",
+        "enum": [
+          "market_analysis",
+          "customer_reference_calls",
+          "competitor_analysis",
+          "product_technical_diligence",
+          "financial_unit_economics",
+          "gtm_sales_pipeline",
+          "team_founder_assessment",
+          "legal_ip_security_privacy",
+          "investment_terms"
+        ]
+      },
+      "uniqueItems": true
+    }
+  },
+  "examples": [
+    {
+      "diligence_owner": "Partner Team",
+      "diligence_status": "In Progress",
+      "investment_thesis_fit_summary": "Strong pull from mid-market buyers with clear workflow pain and measurable ROI.",
+      "market_analysis": {
+        "key_risks": [
+          "Long enterprise security review cycles"
+        ]
+      },
+      "customer_reference_calls": {
+        "total_calls_completed": 3
+      },
+      "confidence_assessment": {
+        "overall_confidence": "Medium"
+      }
+    }
+  ]
+}
